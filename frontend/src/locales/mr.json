@@ -1,0 +1,51 @@
+{
+  "app": {
+    "name": "सहभाग AI",
+    "tagline": "पुणे व पिंपरी-चिंचवडमधील स्थानिक समुदाय शोधा",
+    "skipToMap": "नकाशावर जा"
+  },
+  "categories": {
+    "all": "सर्व",
+    "reading": "वाचन",
+    "running": "धावणे",
+    "cycling": "सायकलिंग",
+    "gardens_nature": "बागा व निसर्ग",
+    "civic_volunteering": "नागरी स्वयंसेवा"
+  },
+  "search": {
+    "placeholder": "उदा. कोथरूडमध्ये रविवारचा धावण्याचा गट",
+    "submit": "शोधा",
+    "clear": "पुसा",
+    "voiceStart": "आवाजाने शोधा",
+    "voiceStop": "थांबवा",
+    "myArea": "माझा परिसर"
+  },
+  "listing": {
+    "register": "अधिकृत नोंदणी पृष्ठ उघडा",
+    "free": "मोफत",
+    "paid": "सशुल्क",
+    "unknownCost": "शुल्क अज्ञात",
+    "schedule": "वेळ",
+    "area": "परिसर",
+    "accessibility": "सुविधा",
+    "backToMap": "नकाशावर परत जा"
+  },
+  "accessibility": {
+    "beginner_friendly": "नवशिक्यांसाठी योग्य",
+    "women_only": "फक्त महिलांसाठी",
+    "senior_friendly": "ज्येष्ठ नागरिकांसाठी",
+    "kid_friendly": "मुलांसाठी योग्य",
+    "wheelchair_accessible": "व्हीलचेअर सुलभ"
+  },
+  "status": {
+    "loading": "लोड होत आहे...",
+    "error": "काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.",
+    "empty": "कोणतेही समुदाय सापडले नाहीत.",
+    "resultsCount": "{{count}} समुदाय सापडले"
+  },
+  "notFound": {
+    "title": "पृष्ठ सापडले नाही",
+    "description": "तुम्ही शोधत असलेले पृष्ठ उपलब्ध नाही.",
+    "home": "मुख्य पृष्ठावर जा"
+  }
+}
