@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .repository import repository
-from .routers import health, listings, search
+from .routers import health, listings, search, voice
 
 
 @asynccontextmanager
@@ -39,6 +39,7 @@ if settings.allowed_origins_list:
 app.include_router(health.router)
 app.include_router(listings.router)
 app.include_router(search.router)
+app.include_router(voice.router)
 
 # Static SPA serving (Phase 2 — P2.1): serve built React app when static/ exists
 _STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
