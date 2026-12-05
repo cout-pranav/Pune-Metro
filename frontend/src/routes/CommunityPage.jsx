@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { fetchListingById } from '@/lib/api'
+import { fetchListingById, getListingRedirectUrl } from '@/lib/api'
 import { CATEGORIES } from '@/lib/categories'
 
 export default function CommunityPage() {
@@ -147,7 +147,7 @@ export default function CommunityPage() {
 
               <div className="flex flex-col sm:flex-row gap-2 pt-2">
                 <a
-                  href={listing.registration_url}
+                  href={getListingRedirectUrl(listing.id, 'registration')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -171,7 +171,7 @@ export default function CommunityPage() {
               {listing.source_url && (
                 <div className="pt-1">
                   <a
-                    href={listing.source_url}
+                    href={getListingRedirectUrl(listing.id, 'source')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 min-h-[44px] text-xs text-muted-foreground hover:text-foreground underline"

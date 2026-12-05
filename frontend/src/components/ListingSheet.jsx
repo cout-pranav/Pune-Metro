@@ -10,6 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { getListingRedirectUrl } from '@/lib/api'
 import { CATEGORIES } from '@/lib/categories'
 
 function useIsDesktop() {
@@ -121,7 +122,7 @@ export default function ListingSheet({ listing, open, onOpenChange }) {
 
           <div className="flex flex-col gap-2 pt-2">
             <a
-              href={listing.registration_url}
+              href={getListingRedirectUrl(listing.id, 'registration')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -134,7 +135,7 @@ export default function ListingSheet({ listing, open, onOpenChange }) {
             <div className="flex items-center justify-between gap-2 pt-1">
               {listing.source_url && (
                 <a
-                  href={listing.source_url}
+                  href={getListingRedirectUrl(listing.id, 'source')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 min-h-[44px] px-2 text-xs text-muted-foreground hover:text-foreground underline"

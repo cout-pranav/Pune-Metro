@@ -25,6 +25,10 @@ export async function fetchListingById(id) {
   return data
 }
 
+export function getListingRedirectUrl(id, target = 'registration') {
+  return `/api/listings/${encodeURIComponent(id)}/redirect?target=${encodeURIComponent(target)}`
+}
+
 export async function searchListings(query) {
   const { data } = await api.post('/search', { query })
   return data

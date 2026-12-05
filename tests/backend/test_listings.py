@@ -137,3 +137,50 @@ def test_repository_drops_out_of_bounds_listing(tmp_path: Path) -> None:
     assert repo.count() == 1
     assert repo.get("inside-pune") is not None
     assert repo.get("outside-mumbai") is None
+
+
+def test_redirect_listing_url_ok_and_fallback(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import httpx
+    from app.routers import listings as listings_router
+
+    all_items = client.get("/api/listings").json()["items"]
+    listing = all_items[0]
+    listing_id = listing["id"]
+    reg_url = listing["registration_url"]
+    expected_main = listings_router.get_platform_main_url(reg_url)
+
+    orig_resolve = listings_router.resolve_redirect_url
+
+    # 1. URL exists (200) -> redirects to original URL
+    async def mock_resolve_ok(url: str, http_client=None) -> str:
+        transport = httpx.MockTransport(lambda req: httpx.Response(200))
+        async with httpx.AsyncClient(transport=transport) as c:
+            return await orig_resolve(url, http_client=c)
+
+    monkeypatch.setattr(listings_router, "resolve_redirect_url", mock_resolve_ok)
+    resp_ok = client.get(
+        f"/api/listings/{listing_id}/redirect", follow_redirects=False
+    )
+    assert resp_ok.status_code == 302
+    assert resp_ok.headers["location"] == reg_url
+
+    # 2. URL returns 404 -> redirects to platform main page
+    async def mock_resolve_404(url: str, http_client=None) -> str:
+        transport = httpx.MockTransport(lambda req: httpx.Response(404))
+        async with httpx.AsyncClient(transport=transport) as c:
+            return await orig_resolve(url, http_client=c)
+
+    monkeypatch.setattr(listings_router, "resolve_redirect_url", mock_resolve_404)
+    resp_404 = client.get(
+        f"/api/listings/{listing_id}/redirect", follow_redirects=False
+    )
+    assert resp_404.status_code == 302
+    assert resp_404.headers["location"] == expected_main
+
+    # 3. Unknown listing -> 404
+    resp_missing = client.get(
+        "/api/listings/nonexistent-id-12345/redirect", follow_redirects=False
+    )
+    assert resp_missing.status_code == 404
