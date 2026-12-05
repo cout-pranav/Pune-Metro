@@ -1,10 +1,9 @@
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { ExternalLink } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
-import { Badge } from '@/components/ui/badge'
+import { MapContainer, Marker, TileLayer } from 'react-leaflet'
+import MapController from '@/components/MapController'
 import { CATEGORIES } from '@/lib/categories'
 
 const PUNE_CENTER = [18.5204, 73.8567]
@@ -23,7 +22,7 @@ function createCategoryIcon(color) {
   })
 }
 
-export default function MapView({ listings = [], onSelectListing }) {
+export default function MapView({ listings = [], mapTarget = null, onSelectListing }) {
   const { t } = useTranslation()
 
   const iconsByCategory = useMemo(() => {
@@ -33,12 +32,6 @@ export default function MapView({ listings = [], onSelectListing }) {
     }
     return map
   }, [])
-
-  const costLabelKey = (cost) => {
-    if (cost === 'free') return 'listing.free'
-    if (cost === 'paid') return 'listing.paid'
-    return 'listing.unknownCost'
-  }
 
   return (
     <MapContainer
@@ -50,6 +43,7 @@ export default function MapView({ listings = [], onSelectListing }) {
       className="h-full w-full z-0"
       aria-label={t('app.name')}
     >
+      <MapController mapTarget={mapTarget} />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -64,68 +58,13 @@ export default function MapView({ listings = [], onSelectListing }) {
             key={listing.id}
             position={[listing.lat, listing.lng]}
             icon={icon}
+            title={title}
             eventHandlers={{
               click: () => {
                 if (onSelectListing) onSelectListing(listing)
               },
             }}
-          >
-            <Popup maxWidth={280} minWidth={220}>
-              <div className="space-y-2 text-sm leading-snug">
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="font-semibold text-foreground text-base leading-tight">
-                    {title}
-                  </h2>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <Badge
-                    variant="secondary"
-                    style={{
-                      backgroundColor: `${categoryMeta.color}1a`,
-                      color: categoryMeta.color,
-                    }}
-                  >
-                    {t(`categories.${listing.category}`)}
-                  </Badge>
-                  <Badge variant="outline">{t(costLabelKey(listing.cost))}</Badge>
-                </div>
-
-                <div className="text-xs text-muted-foreground space-y-0.5">
-                  <p>
-                    <span className="font-medium text-foreground">{t('listing.area')}:</span>{' '}
-                    {listing.area}
-                    {listing.venue ? ` — ${listing.venue}` : ''}
-                  </p>
-                  {listing.schedule && (
-                    <p>
-                      <span className="font-medium text-foreground">
-                        {t('listing.schedule')}:
-                      </span>{' '}
-                      {listing.schedule}
-                    </p>
-                  )}
-                </div>
-
-                {listing.description && (
-                  <p className="text-xs text-muted-foreground line-clamp-3">
-                    {listing.description}
-                  </p>
-                )}
-
-                <a
-                  href={listing.registration_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                  aria-label={`${t('listing.register')} — ${title}`}
-                >
-                  <span>{t('listing.register')}</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </a>
-              </div>
-            </Popup>
-          </Marker>
+          />
         )
       })}
     </MapContainer>

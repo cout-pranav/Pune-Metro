@@ -10,25 +10,35 @@
     "running": "धावणे",
     "cycling": "सायकलिंग",
     "gardens_nature": "बागा व निसर्ग",
-    "civic_volunteering": "नागरी स्वयंसेवा"
+    "civic_volunteering": "नागरी स्वयंसेवा",
+    "filterLabel": "आवडीचे विषय निवडा"
   },
   "search": {
-    "placeholder": "उदा. कोथरूडमध्ये रविवारचा धावण्याचा गट",
+    "placeholder": "उदा. कोथरूडमध्ये रविवारी धावण्याचा ग्रुप",
+    "inputLabel": "समुदाय शोधा",
     "submit": "शोधा",
-    "clear": "पुसा",
+    "searching": "शोधत आहे...",
+    "clear": "शोध पुसा",
     "voiceStart": "आवाजाने शोधा",
     "voiceStop": "थांबवा",
-    "myArea": "माझा परिसर"
+    "myArea": "माझा परिसर",
+    "error": "शोध घेताना अडचण आली. कृपया पुन्हा प्रयत्न करा."
   },
   "listing": {
-    "register": "अधिकृत नोंदणी पृष्ठ उघडा",
+    "register": "नोंदणी करा",
+    "source": "मूळ स्रोत पहा",
+    "viewDetails": "संपूर्ण माहिती",
+    "viewOnMap": "नकाशावर पहा",
     "free": "मोफत",
     "paid": "सशुल्क",
     "unknownCost": "शुल्क अज्ञात",
     "schedule": "वेळ",
     "area": "परिसर",
+    "venue": "ठिकाण",
     "accessibility": "सुविधा",
-    "backToMap": "नकाशावर परत जा"
+    "backToMap": "नकाशावर परत जा",
+    "notFound": "हा समुदाय सापडला नाही.",
+    "close": "बंद करा"
   },
   "accessibility": {
     "beginner_friendly": "नवशिक्यांसाठी योग्य",
