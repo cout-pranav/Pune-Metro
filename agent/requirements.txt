@@ -1,0 +1,6 @@
+google-adk
+httpx
+beautifulsoup4
+pydantic
+python-dotenv
+pytest
