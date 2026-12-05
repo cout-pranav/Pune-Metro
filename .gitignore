@@ -2,3 +2,14 @@
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+
+# Local secrets and build artifacts
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+

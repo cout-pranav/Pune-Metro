@@ -112,19 +112,29 @@ ALLOWED_ORIGINS=http://localhost:5173
 Each task is small (about 5–15 minutes for an AI coding agent) and ends with a **Done when** check.
 **Phases 0–5 make up the 2-hour hackathon build** and follow the timeline in `mvp.md`. Phases 6 and later come after the hackathon.
 
-| Phase | Time | Purpose |
-|---|---|---|
-| 0 | 0:00–0:25 | Scaffold (runs in parallel with the data agent's Phase A) |
-| 1 | 0:25–1:05 | Website without voice + AI text search |
-| 2 | 1:05–1:25 | Deploy to Cloud Run |
-| 3 | 1:25–1:45 | Voice command |
-| 4 | 1:45–1:55 | "My Area" (stretch) |
-| 5 | 1:55–2:00 | Redeploy + demo check |
-| 6–13 | Post-hackathon | Backlog features and hardening |
+| Phase | Time | Purpose | Suggested Build Model (Antigravity) | Runtime Model |
+|---|---|---|---|---|
+| 0 | 0:00–0:25 | Scaffold (runs in parallel with the data agent's Phase A) | ⚡ **Gemini 4 Neon (Low)** | — |
+| 1 | 0:25–1:05 | Website without voice + AI text search | ⚡ **Gemini 4 Neon (Low/Medium)** | `gemini-3.5-flash-lite` (`low`) |
+| 2 | 1:05–1:25 | Deploy to Cloud Run | ⚡ **Gemini 4 Neon (Low)** | same as Phase 1 |
+| 3 | 1:25–1:45 | Voice command | ⚡ **Gemini 4 Neon (Medium)** | `gemini-3.8-flash` (or Gemma 4 E4B) |
+| 4 | 1:45–1:55 | "My Area" (stretch) | ⚡ **Gemini 4 Neon (Low)** | — |
+| 5 | 1:55–2:00 | Redeploy + demo check | ⚡ **Gemini 4 Neon (Low)** | same |
+| 6 | Post-hackathon | Map/List toggle + filters + clustering | ⚖️ **Gemini 4 Neon (Medium)** | — |
+| 7 | Post-hackathon | PostGIS data store | ⚖️ **Gemini 4 Carbon** | — |
+| 8 | Post-hackathon | Optional login + favourites | ⚖️ **Gemini 4 Carbon** / **Hydrogen** | — |
+| 9 | Post-hackathon | Testing & CI | ⚖️ **Gemini 4 Neon (Medium)** / **Carbon** | mocked in CI |
+| 10 | Post-hackathon | Languages: English, then Hindi | ⚖️ **Gemini 4 Neon (Medium)** | `gemini-3.8-flash` |
+| 11 | Post-hackathon | Admin & community suggestions | ⚖️ **Gemini 4 Carbon** | — |
+| 12 | Post-hackathon | Live voice | 🧠 **Gemini 4 Carbon** / **Hydrogen** | Gemini Live (`…-live`) |
+| 13 | Post-hackathon | Hardening & security | 🧠 **Gemini 4 Hydrogen (High)** | `gemini-4-argon` (or `gemini-4-hydrogen`) |
+
+> **Fast-prototype note:** Use **Gemini 4 Neon (Low)** throughout Phases 0–5 to keep iteration fast during the 2-hour hackathon, and switch to heavier models (**Gemini 4 Carbon** / **Gemini 4 Hydrogen**) in post-hackathon phases when needed.
 
 ---
 
 ### Phase 0 — Scaffold (0:00 – 0:25)
+> **Suggested models:** Build with **Gemini 4 Neon (Low)** · Runtime: —
 
 | ID | Task | Done when |
 |---|---|---|
@@ -141,6 +151,7 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 ---
 
 ### Phase 1 — Website Without Voice (0:25 – 1:05)
+> **Suggested models:** Build with **Gemini 4 Neon (Low/Medium)** · Runtime: `gemini-3.5-flash-lite` (`low`)
 
 #### 1A. Backend
 
@@ -179,6 +190,7 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 ---
 
 ### Phase 2 — Deploy to Cloud Run (1:05 – 1:25)
+> **Suggested models:** Build with **Gemini 4 Neon (Low)** · Runtime: same as Phase 1
 
 | ID | Task | Done when |
 |---|---|---|
@@ -193,6 +205,7 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 ---
 
 ### Phase 3 — Voice Command (1:25 – 1:45)
+> **Suggested models:** Build with **Gemini 4 Neon (Medium)** · Runtime: `gemini-3.8-flash` (verified on Vertex AI) or Gemma 4 E4B
 
 | ID | Task | Done when |
 |---|---|---|
@@ -211,6 +224,7 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 ---
 
 ### Phase 4 — "My Area" (stretch, 1:45 – 1:55)
+> **Suggested models:** Build with **Gemini 4 Neon (Low)** · Runtime: —
 
 Only start this if Phase 3 is done.
 
@@ -224,6 +238,7 @@ Only start this if Phase 3 is done.
 ---
 
 ### Phase 5 — Redeploy & Demo Check (1:55 – 2:00)
+> **Suggested models:** Build with **Gemini 4 Neon (Low)** · Runtime: same as Phase 3
 
 | ID | Task | Done when |
 |---|---|---|
@@ -233,6 +248,7 @@ Only start this if Phase 3 is done.
 ---
 
 ### Phase 6 — Map/List Toggle + Filters (post-hackathon, about 2 h)
+> **Suggested models:** Build with **Gemini 4 Neon (Medium)** · Runtime: —
 
 | ID | Task | Done when |
 |---|---|---|
@@ -243,6 +259,7 @@ Only start this if Phase 3 is done.
 | **P6.5** | Pin clustering with Leaflet.markercluster (React wrapper) | Pins cluster at zoom ≤ 12 |
 
 ### Phase 7 — PostGIS Data Store (post-hackathon, about 2 h)
+> **Suggested models:** Build with **Gemini 4 Carbon** (or **Gemini 4 Neon (High)**) · Runtime: —
 
 | ID | Task | Done when |
 |---|---|---|
@@ -252,6 +269,7 @@ Only start this if Phase 3 is done.
 | **P7.4** | Cloud Run ↔ Cloud SQL connection (`--add-cloudsql-instances`), DB password from Secret Manager | Production reads from the DB |
 
 ### Phase 8 — Optional Login + Favourites (post-hackathon, about 2 h)
+> **Suggested models:** Build with **Gemini 4 Carbon** (or **Gemini 4 Hydrogen**) · Runtime: —
 
 | ID | Task | Done when |
 |---|---|---|
@@ -262,6 +280,7 @@ Only start this if Phase 3 is done.
 | **P8.5** | On first login, move interests from `localStorage` into the user's profile | Chips are restored after login |
 
 ### Phase 9 — Testing & CI (post-hackathon, about 2 h)
+> **Suggested models:** Build with **Gemini 4 Neon (Medium)** or **Gemini 4 Carbon** · Runtime: mocked in CI
 
 | ID | Task | Done when |
 |---|---|---|
@@ -272,6 +291,7 @@ Only start this if Phase 3 is done.
 | **P9.5** | GitHub Actions: lint → unit tests → build image → E2E → deploy on `main` | Pipeline green |
 
 ### Phase 10 — Languages: English, then Hindi (post-hackathon)
+> **Suggested models:** Build with **Gemini 4 Neon (Medium)** · Runtime: `gemini-3.8-flash`
 
 | ID | Task | Done when |
 |---|---|---|
@@ -280,6 +300,7 @@ Only start this if Phase 3 is done.
 | **P10.3** | Add `hi.json` and enable Hindi | Trilingual |
 
 ### Phase 11 — Admin & Community Suggestions (post-hackathon)
+> **Suggested models:** Build with **Gemini 4 Carbon** · Runtime: —
 
 | ID | Task | Done when |
 |---|---|---|
@@ -287,12 +308,14 @@ Only start this if Phase 3 is done.
 | **P11.2** | "Suggest a Community" form (URL + category) → sent to the data agent's pipeline as flagged | A submission appears in the admin queue |
 
 ### Phase 12 — Live Voice (post-hackathon)
+> **Suggested models:** Build with **Gemini 4 Carbon** (or **Gemini 4 Hydrogen**) · Runtime: Gemini Live (`…-live`)
 
 | ID | Task | Done when |
 |---|---|---|
 | **P12.1** | Gemini Live transcription via WebSocket, proxied through the backend so the API key is never sent to the client; streaming captions while speaking | Live Marathi captions |
 
 ### Phase 13 — Hardening & Security (post-hackathon)
+> **Suggested models:** Build with **Gemini 4 Hydrogen (High)** · Runtime: `gemini-4-argon` (or `gemini-4-hydrogen` / `gemini-4-carbon`)
 
 | ID | Task | Done when |
 |---|---|---|

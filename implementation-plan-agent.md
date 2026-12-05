@@ -32,16 +32,23 @@ sources.json ─► fetch (robots-aware) ─► clean text ─► ADK extractor 
 
 ## 2. Model Selection
 
-### 2.1 Recommended models (checked against Google's Gemini API docs, Dec 2026)
+### 2.1 Recommended models (fast prototype first, upgrade later)
 
-> **About "Neon / Carbon / Hydrogen":** the current Gemini API documentation lists only one model in the element-named Gemini 4 family, **Gemini 4 Argon** (`gemini-4-argon`). No Neon, Carbon or Hydrogen models are documented. If they appear in a model picker (for example inside Antigravity), map them by tier: the lightest one goes where **Flash-Lite** is below, the strongest where **Argon** is. All model IDs come from env vars, so swapping is a config change.
+> **Fast-prototype strategy:** During the 2-hour hackathon MVP, use the **lightest, fastest models** both for building (Antigravity coding model: **Gemini 4 Neon (Low)**) and at runtime (`gemini-3.5-flash-lite`). Upgrade to heavier models (**Gemini 4 Carbon**, **Gemini 4 Hydrogen**, or **`gemini-4-argon`**) only in post-hackathon phases where deeper reasoning, SQL/auth architecture, evaluation, or security review is needed. All runtime model IDs come from env vars, so swapping is a config change.
 
+#### Coding / Build Models (Antigravity)
+| Tier | Suggested Model | When to use |
+|---|---|---|
+| ⚡ **Fast prototype (Hackathon MVP)** | **Gemini 4 Neon (Low)** | Rapid scaffolding, boilerplate, Phase A / Phases 0–5 |
+| ⚖️ **Balanced (Post-hackathon features)** | **Gemini 4 Neon (Medium/High)** or **Gemini 4 Carbon** | PostGIS migrations, auth, scheduling, multi-source adapters |
+| 🧠 **Heavy / Deep reasoning (Security & Evals)** | **Gemini 4 Hydrogen (High)** | Security hardening, prompt-injection defense, eval harness, complex debugging |
+
+#### Runtime Models (Agents & STT)
 | Tier | Model ID | Thinking | Best for | Cost / speed |
 |---|---|---|---|---|
-| ⚡ **Light (prototype now)** | `gemini-3.5-flash-lite` | `minimal` (default) | High-volume **document extraction, structured JSON**, subagents. Google recommends it for exactly this kind of work | Cheapest, lowest latency |
-| ⚖️ Balanced | `gemini-3.6-flash` | `low` / `medium` | Messy pages that Flash-Lite gets wrong; agentic multi-step work | Low |
-| 🚀 Strong Flash | `gemini-3.8-flash` | `medium` (default) | Latest Flash: complex agentic workflows, audio input | Medium |
-| 🧠 **Deep thinking & security (later)** | `gemini-4-argon` | `low` / `medium` / `high` (cannot be turned off) | Hardest extraction cases, **evaluation judge**, **security / prompt-injection review**, content moderation | Highest. Introductory pricing ended Nov 30, 2026; now about $4 per 1M input and $20 per 1M output tokens |
+| ⚡ **Light (prototype now)** | `gemini-3.5-flash-lite` | `minimal` (default) | High-volume **document extraction, structured JSON**, subagents (verified on Vertex AI `global`) | Cheapest, lowest latency |
+| ⚖️ Balanced | `gemini-3.6-flash` / `gemini-3.8-flash` | `low` / `medium` | Messy pages that Flash-Lite gets wrong; agentic multi-step work; audio input (`gemini-3.8-flash` verified on Vertex AI `global`) | Low–Medium |
+| 🧠 **Deep thinking & security (later)** | `gemini-4-argon` (or `gemini-4-carbon` / `gemini-4-hydrogen`) | `low` / `medium` / `high` | Hardest extraction cases, **evaluation judge**, **security / prompt-injection review**, content moderation (`gemini-4-argon` verified on Vertex AI `global`) | Highest |
 
 ### 2.2 Model per job
 
@@ -221,7 +228,8 @@ Each agent has **at most 5 eval cases**. They are small and quick to run, and ea
 
 Each task is small (about 5–15 minutes for an AI coding agent) and ends with a **Done when** check. Do the phases in order. **Phase A is the only phase in the 2-hour hackathon** (it is MVP 0 in `mvp.md`, 0:00–0:25, shared with the app scaffold).
 
-### Phase A — Agent-Lite (Hackathon, about 20 min) ⚡ `gemini-3.5-flash-lite`
+### Phase A — Agent-Lite (Hackathon, about 20 min)
+> **Suggested models:** Build with **Gemini 4 Neon (Low)** (fast prototype) · Runtime: `gemini-3.5-flash-lite` (`minimal`)
 
 | ID | Task | Files | Done when |
 |---|---|---|---|
@@ -244,7 +252,8 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 
 ---
 
-### Phase B — Real Storage: PostGIS (post-hackathon, about 2 h) ⚖️
+### Phase B — Real Storage: PostGIS (post-hackathon, about 2 h)
+> **Suggested models:** Build with **Gemini 4 Neon (Medium)** or **Gemini 4 Carbon** · Runtime: N/A (SQL/DB)
 
 | ID | Task | Done when |
 |---|---|---|
@@ -254,7 +263,8 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 | **B4** | One-off importer: `listings.json` → DB | Row count matches the JSON |
 | **B5** | Fuzzy de-duplication in SQL: `similarity(title, $1) > 0.6 AND ST_DWithin(geom, $2, 500)` → merge | Near-duplicates from different sources merge into one |
 
-### Phase C — Better Geocoding & Confidence (about 2 h) ⚖️ `gemini-3.6-flash`
+### Phase C — Better Geocoding & Confidence (about 2 h)
+> **Suggested models:** Build with **Gemini 4 Neon (Medium)** or **Gemini 4 Carbon** · Runtime: `gemini-3.5-flash-lite` → `gemini-3.8-flash` (or `gemini-3.6-flash`)
 
 | ID | Task | Done when |
 |---|---|---|
@@ -263,7 +273,8 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 | **C3** | Switch `AGENT_EXTRACT_MODEL` to `gemini-3.6-flash` for pages where Flash-Lite returned an empty or invalid result (per-source `model_override` in `sources.json`) | Fewer failed extractions in the run summary |
 | **C4** | Expiry: one-time events whose date has passed → `expired`; recurring listings not verified for 30 days → `flagged` | Old events disappear from the map |
 
-### Phase D — Scheduling & Deployment (about 2 h) ⚖️
+### Phase D — Scheduling & Deployment (about 2 h)
+> **Suggested models:** Build with **Gemini 4 Neon (Medium)** or **Gemini 4 Carbon** · Runtime: same as Phase C
 
 | ID | Task | Done when |
 |---|---|---|
@@ -273,7 +284,8 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 | **D4** | Structured JSON logging per run (counts, drops, model used, tokens) for Cloud Logging, and an alert if 0 listings are written | The run summary is visible in Logs Explorer |
 | **D5** | Switch auth to Vertex AI (`GOOGLE_GENAI_USE_ENTERPRISE=true`, a service account with least privilege) and remove the API key from production | No API key in production |
 
-### Phase E — Quality, Evaluation & Security (about 2–3 h) 🧠 `gemini-4-argon`
+### Phase E — Quality, Evaluation & Security (about 2–3 h)
+> **Suggested models:** Build with **Gemini 4 Hydrogen (High)** (or **Gemini 4 Carbon**) · Runtime: `gemini-4-argon` (`medium`/`high`, or `gemini-4-carbon` / `gemini-4-hydrogen`)
 
 | ID | Task | Done when |
 |---|---|---|
@@ -288,7 +300,8 @@ Each task is small (about 5–15 minutes for an AI coding agent) and ends with a
 | **E9** | **Margdarshak (query agent) evals Q1–Q5**: `query_agent.test.json` + `test_config.json` run with ADK `AgentEvaluator`. Persona at `backend/app/agents/personas/query_agent.md`; the agent is exposed as a package with `agent.py` → `root_agent` | ≥ 4 of 5 pass, Q4 and Q5 pass |
 | **E10** | Model-change gate: a script `python -m agent.evals_all` runs all four agents' evals and appends to `RESULTS.md`. It **must** be run before changing any `*_MODEL` env var in production | One command runs every agent's evals |
 
-### Phase F — More Sources (later) 🚀
+### Phase F — More Sources (later)
+> **Suggested models:** Build with **Gemini 4 Carbon** (or **Gemini 4 Neon (High)**) · Runtime: `gemini-3.8-flash`
 
 | ID | Task | Done when |
 |---|---|---|
